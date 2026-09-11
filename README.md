@@ -113,6 +113,13 @@ Protected requests use JWT authorization:
 
 - Link to the project on [Figma](https://www.figma.com/design/bfVOvqlLmoKZ5lpro8WWBe/Sprint-14_-WTWR?node-id=1-1543&t=BRY3QxWGylieik7f-0)
 
+## Backend Repository
+
+The frontend connects to a separate Express backend that handles authentication,
+users, clothing items, likes, and authorization.
+
+**Backend repository:** [GitHub](https://github.com/Marrr14N/se_project_express)
+
 - Link to the project on [GitHub](https://github.com/Marrr14N/se_project_react)
 
 ## Project Pitch Video
