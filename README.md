@@ -51,9 +51,7 @@ Only the owner of an item is given the option to delete it.
 
 ### Likes
 
-Authenticated users can like and unlike clothing items.
-
-The heart icon updates based on whether the current user has already liked an item. Like information is stored through the backend API.
+Users can like and unlike clothing items. The heart icon updates based on whether the current user has already liked an item. Like information is stored through the backend API.
 
 Like buttons are hidden from users who are not logged in.
 
@@ -120,7 +118,7 @@ users, clothing items, likes, and authorization.
 
 **Backend repository:** [GitHub](https://github.com/Marrr14N/se_project_express)
 
-- Link to the project on [GitHub](https://github.com/Marrr14N/se_project_react)
+**Frontend repository:** [GitHub](https://github.com/Marrr14N/se_project_react)
 
 ## Project Pitch Video
 
