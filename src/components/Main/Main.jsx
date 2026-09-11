@@ -4,7 +4,7 @@ import ItemCard from "../ItemCard/ItemCard.jsx";
 import CurrentTemperatureUnitContext from "../../contexts/currentTemperatureUnit.jsx";
 import { useContext } from "react";
 
-const Main = ({ weatherData, clothingItems, handleCardClick }) => {
+const Main = ({ weatherData, clothingItems, handleCardClick, onCardLike }) => {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
 
   return (
@@ -12,10 +12,10 @@ const Main = ({ weatherData, clothingItems, handleCardClick }) => {
       <WeatherCard weatherData={weatherData} />
 
       <section className="cards">
-        <p className="cards__text">
+        <h1 className="cards__text">
           Today is {weatherData.temp[currentTemperatureUnit]} &deg;
           {currentTemperatureUnit} / You may want to wear:
-        </p>
+        </h1>
 
         <ul className="cards__list">
           {clothingItems
@@ -25,6 +25,7 @@ const Main = ({ weatherData, clothingItems, handleCardClick }) => {
                 key={item._id}
                 item={item}
                 onCardClick={handleCardClick}
+                onCardLike={onCardLike}
               />
             ))}
         </ul>

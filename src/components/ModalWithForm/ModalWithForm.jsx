@@ -9,6 +9,9 @@ const ModalWithForm = ({
   children,
   isOpen,
   onSubmit,
+  secondaryText,
+  onSecondaryClick,
+  isValid = true,
 }) => {
   return (
     <div className={`modal modal_type_${name} ${isOpen ? "modal_opened" : ""}`}>
@@ -22,9 +25,25 @@ const ModalWithForm = ({
         <form className="modal__form" name={name} onSubmit={onSubmit}>
           {children}
 
-          <button type="submit" className="modal__submit">
-            {buttonText}
-          </button>
+          <div className="modal__actions">
+            <button type="submit" className="modal__submit" disabled={!isValid}>
+              {buttonText}
+            </button>
+
+            {secondaryText && (
+              <div className="modal__secondary">
+                <span className="modal__secondary-text">or</span>
+
+                <button
+                  type="button"
+                  className="modal__secondary-button"
+                  onClick={onSecondaryClick}
+                >
+                  {secondaryText}
+                </button>
+              </div>
+            )}
+          </div>
         </form>
       </div>
     </div>

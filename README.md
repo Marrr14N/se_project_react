@@ -1,62 +1,117 @@
-# WTWR — React Weather Clothing App
+# WTWR — What to Wear
 
-WTWR (What to Wear React) is a dynamic web application that recommends clothing based on real-time weather data. Built with React and Vite, the project focuses on component-based architecture, state management, and API integration.
+WTWR (What to Wear) is a full-stack weather-based clothing application that helps users decide what to wear based on current weather conditions.
 
-## User Interface & Experience
+The application uses real-time weather data to recommend clothing for hot, warm, or cold weather. Users can create an account, manage their profile, add clothing items, and interact with garments through likes and item management.
 
-The app displays the current temperature and suggests appropriate clothing items based on weather conditions (hot, warm, cold).
+## Features
+
+### Weather-Based Recommendations
+
+- Displays current weather information using the OpenWeather API
+- Recommends clothing based on hot, warm, or cold conditions
+- Allows users to switch between Fahrenheit and Celsius
+- Displays different weather card images based on current conditions
+
+### User Authentication
 
 Users can:
 
-- View weather-based clothing recommendations
-- Open a preview modal with item details
-- Add new garments through a form modal
+- Create an account
+- Log in and log out
+- Stay logged in using JWT authentication
+- Access a protected profile page
 
-The interface is clean, responsive, and designed for a smooth user experience across screen sizes.
+Authentication tokens are stored in `localStorage` and used to authorize protected API requests.
 
-## Technical Implementation
+### User Profile
 
-Built using **React functional components** and modern development tools, the project emphasizes modular structure and reusable UI patterns.
+Each authenticated user has a personal profile where they can:
 
-Key features include:
+- View their name and avatar
+- Update their profile information
+- View clothing items they created
+- Add new clothing items
+- Delete clothing items they own
+- Log out of their account
 
-- Weather data fetched from the OpenWeather API
-- Dynamic filtering of clothing items based on temperature
-- Controlled modals for preview and form input
-- State management using React hooks (`useState`, `useEffect`)
-- Component-based file structure for scalability
+Items on the profile page are filtered by owner ID so that users only see clothing items belonging to their account.
 
-## Skills & Technologies
+### Clothing Items
+
+Users can add garments by providing:
+
+- Garment name
+- Image URL
+- Weather category: `hot`, `warm`, or `cold`
+
+Clothing cards can also be opened in a preview modal for additional information.
+
+Only the owner of an item is given the option to delete it.
+
+### Likes
+
+Authenticated users can like and unlike clothing items.
+
+The heart icon updates based on whether the current user has already liked an item. Like information is stored through the backend API.
+
+Like buttons are hidden from users who are not logged in.
+
+## Technologies
+
+### Frontend
 
 - React
 - JavaScript (ES6+)
 - React Router
+- React Context API
+- React Hooks
 - Vite
-- CSS (BEM Methodology)
+- CSS
+- BEM methodology
+
+### Backend & APIs
+
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- REST API
+- JWT authentication
 - OpenWeather API
-- json-server
 
-## Features
+## React Architecture
 
-- Fetches and displays real-time weather data
-- Displays temperature in Fahrenheit and Celcius
-- Filters clothing items by weather type
-- Modal system:
-  - Item preview modal
-  - Add garment form modal
-- Conditional rendering for modals
-- Component-based architecture
+The application uses reusable React components and shared state to keep the code organized and scalable.
 
-## Project Structure
+Two React contexts are used:
 
-- `components/` — App, Header, Main, Footer, ItemCard, ItemModal, ModalWithForm, WeatherCard
-- `utils/` — API functions, constants, weather logic
-- `assets/` — images and icons
-- `vendor/` — normalize.css and fonts
+- `CurrentUserContext` — provides information about the authenticated user
+- `CurrentTemperatureUnitContext` — manages the Fahrenheit/Celsius temperature setting
+
+A custom `useForm` hook is also used to manage form input values.
+
+## API Functionality
+
+The frontend communicates with the Express backend to perform the following operations:
+
+- Retrieve clothing items
+- Add clothing items
+- Delete clothing items
+- Like clothing items
+- Unlike clothing items
+- Register users
+- Authenticate users
+- Retrieve the current user
+- Update profile information
+
+Protected requests use JWT authorization:
+
+`Authorization: Bearer <token>`
 
 ## Figma
 
-- Link to the project on [Figma](https://www.figma.com/design/dQLJwEKasIdspciJAJrCaf/Sprint-11_-WTWR?node-id=311-433&t=pveBMNBrJtc4UQkl-0)
+- Link to the project on [Figma](https://www.figma.com/design/bfVOvqlLmoKZ5lpro8WWBe/Sprint-14_-WTWR?node-id=1-1543&t=BRY3QxWGylieik7f-0)
 
 - Link to the project on [GitHub](https://github.com/Marrr14N/se_project_react)
 

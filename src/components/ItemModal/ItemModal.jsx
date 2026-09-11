@@ -1,7 +1,16 @@
 import "./ItemModal.css";
 import closeIcon from "../../assets/close.svg";
+import { useContext } from "react";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 
 function ItemModal({ activeModal, onClose, card, onDeleteItem }) {
+  const currentUser = useContext(CurrentUserContext);
+
+  const ownerId =
+    typeof card?.owner === "object" ? card?.owner?._id : card?.owner;
+
+  const isOwn = ownerId === currentUser?._id;
+
   const handleDeleteClick = () => {
     onDeleteItem(card);
   };
@@ -23,13 +32,15 @@ function ItemModal({ activeModal, onClose, card, onDeleteItem }) {
             <p className="modal__weather">Weather: {card?.weather}</p>
           </div>
 
-          <button
-            type="button"
-            className="modal__delete-button"
-            onClick={handleDeleteClick}
-          >
-            Delete item
-          </button>
+          {isOwn && (
+            <button
+              type="button"
+              className="modal__delete-button"
+              onClick={handleDeleteClick}
+            >
+              Delete item
+            </button>
+          )}
         </div>
       </div>
     </div>

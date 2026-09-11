@@ -11,10 +11,6 @@
 }
 
 .card__name {
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
   margin: 0;
   padding: 2px 12px;
   background-color: #ffffff;
@@ -22,6 +18,7 @@
   font: 700 16px/20px "Cabinet Grotesk";
   color: #00000099;
   z-index: 1;
+  white-space: nowrap;
 }
 
 .card__image {
@@ -33,6 +30,35 @@
   border-radius: 20px;
   box-sizing: border-box;
   background-color: #f3f3f3;
+}
+
+.card__like-button {
+  top: 18px;
+  width: 18px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.card__like-icon {
+  display: block;
+  width: 18px;
+  height: 15px;
+}
+
+.card__header {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
 }
 
 @media screen and (max-width: 627px) {
