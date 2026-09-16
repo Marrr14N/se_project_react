@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 import "./App.css";
 
 import Header from "../Header/Header";
@@ -33,6 +33,7 @@ import {
 import * as auth from "../../utils/auth";
 
 function App() {
+  const navigate = useNavigate();
   const [weatherData, setWeatherData] = useState({
     type: "",
     temp: {
@@ -117,6 +118,7 @@ function App() {
         setIsLoggedIn(true);
         handleReset();
         closeActiveModal();
+        navigate("/");
       })
       .catch((err) => {
         console.error(err);
@@ -142,6 +144,7 @@ function App() {
         setCurrentUser(user);
         setIsLoggedIn(true);
         closeActiveModal();
+        navigate("/");
 
         return user;
       })
@@ -156,6 +159,7 @@ function App() {
     localStorage.removeItem("jwt");
     setCurrentUser({});
     setIsLoggedIn(false);
+    navigate("/");
   };
 
   const onAddItem = (inputValues, handleReset) => {
@@ -281,6 +285,7 @@ function App() {
               handleMenuClick={handleMenuClick}
               handleRegisterClick={handleRegisterClick}
               handleLoginClick={handleLoginClick}
+              handleLogout={handleLogout}
               weatherData={weatherData}
               currentUser={currentUser}
               isLoggedIn={isLoggedIn}

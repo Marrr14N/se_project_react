@@ -1,8 +1,5 @@
 const baseUrl = "http://localhost:3001";
-
-const handleServerResponse = (res) => {
-  return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
-};
+import { handleServerResponse } from "./api";
 
 export const register = ({ name, avatar, email, password }) => {
   return fetch(`${baseUrl}/signup`, {

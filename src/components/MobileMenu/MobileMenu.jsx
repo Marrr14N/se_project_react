@@ -1,8 +1,16 @@
+import { useContext } from "react";
 import "./MobileMenu.css";
 import closeIcon from "../../assets/close.svg";
 import avatar from "../../assets/avatar.png";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 
 function MobileMenu({ onClose, handleAddClick }) {
+  const currentUser = useContext(CurrentUserContext);
+  const isLoggedIn = Boolean(currentUser?._id);
+
+  const username = currentUser?.name || "";
+  const userAvatar = currentUser?.avatar || avatar;
+
   const handleAddClothesClick = () => {
     onClose();
     handleAddClick();
@@ -19,22 +27,26 @@ function MobileMenu({ onClose, handleAddClick }) {
           />
         </button>
 
-        <div className="mobile-menu__profile">
-          <p className="mobile-menu__username">Terrence Tegegne</p>
-          <img
-            src={avatar}
-            alt="Terrence Tegegne"
-            className="mobile-menu__avatar"
-          />
-        </div>
+        {isLoggedIn && (
+          <>
+            <div className="mobile-menu__profile">
+              <p className="mobile-menu__username">{username}</p>
+              <img
+                src={userAvatar}
+                alt={username}
+                className="mobile-menu__avatar"
+              />
+            </div>
 
-        <button
-          onClick={handleAddClothesClick}
-          type="button"
-          className="mobile-menu__add-btn"
-        >
-          + Add clothes
-        </button>
+            <button
+              onClick={handleAddClothesClick}
+              type="button"
+              className="mobile-menu__add-btn"
+            >
+              + Add clothes
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

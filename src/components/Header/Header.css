@@ -63,10 +63,6 @@
   text-decoration: none;
 }
 
-.header__logo-link {
-  display: flex;
-}
-
 @media screen and (max-width: 627px) {
   .header {
     flex-wrap: wrap;

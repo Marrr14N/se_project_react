@@ -1,8 +1,10 @@
 import "./Header.css";
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/logo.svg";
 import menuIcon from "../../assets/menu.png";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 
 function Header({
   handleAddClick,
@@ -11,9 +13,10 @@ function Header({
   handleRegisterClick,
   handleLogout,
   weatherData,
-  currentUser,
-  isLoggedIn,
 }) {
+  const currentUser = useContext(CurrentUserContext);
+  const isLoggedIn = Boolean(currentUser?._id);
+
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",

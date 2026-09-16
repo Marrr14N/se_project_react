@@ -90,11 +90,6 @@
   margin: 0 0 32px;
 }
 
-.modal__radio-inputs {
-  border: 1px;
-  background-color: black;
-}
-
 .modal__legend {
   margin-bottom: 12px;
   font-family: "Cabinet Grotesk", Arial, sans-serif;

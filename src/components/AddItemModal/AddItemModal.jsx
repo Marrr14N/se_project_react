@@ -41,7 +41,7 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
           type="url"
           name="imageUrl"
           className="modal__input"
-          id="clothing-imageUrl"
+          id="imageUrl"
           placeholder="Image URL"
           required
           value={values.imageUrl}

@@ -12,9 +12,9 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLoginClick }) => {
   const { values, handleChange, handleReset } = useForm(defaultValues);
 
   const isValid =
-    values.name.trim() !== "" ||
-    values.avatar.trim() !== "" ||
-    values.email.trim() !== "" ||
+    values.name.trim() !== "" &&
+    values.avatar.trim() !== "" &&
+    values.email.trim() !== "" &&
     values.password.trim() !== "";
 
   const handleSubmit = (evt) => {

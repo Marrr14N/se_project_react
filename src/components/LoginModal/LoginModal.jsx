@@ -9,7 +9,7 @@ const LoginModal = ({ isOpen, onClose, onLogin, onRegisterClick }) => {
   };
 
   const { values, handleChange, handleReset } = useForm(defaultValues);
-  const isValid = values.email.trim() !== "" || values.password.trim() !== "";
+  const isValid = values.email.trim() !== "" && values.password.trim() !== "";
   const [error, setError] = useState("");
 
   const handleSubmit = (evt) => {
