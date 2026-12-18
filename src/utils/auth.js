@@ -1,5 +1,8 @@
-const baseUrl = "http://localhost:3001";
 import { handleServerResponse } from "./api";
+
+const baseUrl = import.meta.env.PROD
+  ? "https://api.wtwr.mar.tripleten.webs.vc"
+  : "http://localhost:3001";
 
 export const register = ({ name, avatar, email, password }) => {
   return fetch(`${baseUrl}/signup`, {
