@@ -2,7 +2,13 @@ import { useState } from "react";
 import { useForm } from "../../hooks/useForm";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-const LoginModal = ({ isOpen, onClose, onLogin, onRegisterClick }) => {
+const LoginModal = ({
+  isOpen,
+  onClose,
+  onLogin,
+  onRegisterClick,
+  isLoading,
+}) => {
   const defaultValues = {
     email: "",
     password: "",
@@ -31,13 +37,14 @@ const LoginModal = ({ isOpen, onClose, onLogin, onRegisterClick }) => {
     <ModalWithForm
       title="Log in"
       name="login"
-      buttonText="Log in"
+      buttonText={isLoading ? "Logging in..." : "Log in"}
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={handleSubmit}
       secondaryText="Sign Up"
       onSecondaryClick={onRegisterClick}
       isValid={isValid}
+      isLoading={isLoading}
     >
       <label className="modal__label">
         Email

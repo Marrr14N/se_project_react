@@ -1,7 +1,13 @@
 import { useForm } from "../../hooks/useForm";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-const RegisterModal = ({ isOpen, onClose, onRegister, onLoginClick }) => {
+const RegisterModal = ({
+  isOpen,
+  onClose,
+  onRegister,
+  onLoginClick,
+  isLoading,
+}) => {
   const defaultValues = {
     name: "",
     avatar: "",
@@ -26,13 +32,14 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onLoginClick }) => {
     <ModalWithForm
       title="Sign up"
       name="register"
-      buttonText="Sign up"
+      buttonText={isLoading ? "Signing up..." : "Sign up"}
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={handleSubmit}
       secondaryText="Log In"
       onSecondaryClick={onLoginClick}
       isValid={isValid}
+      isLoading={isLoading}
     >
       <label className="modal__label">
         Email*

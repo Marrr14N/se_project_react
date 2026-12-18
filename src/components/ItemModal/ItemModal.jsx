@@ -2,8 +2,11 @@ import "./ItemModal.css";
 import closeIcon from "../../assets/close.svg";
 import { useContext } from "react";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
+import { useModalClose } from "../../hooks/useModalClose";
 
 function ItemModal({ activeModal, onClose, card, onDeleteItem }) {
+  useModalClose(activeModal === "preview", onClose);
+
   const currentUser = useContext(CurrentUserContext);
 
   const ownerId =

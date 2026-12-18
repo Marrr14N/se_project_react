@@ -1,7 +1,10 @@
 import "./DeleteConfirmationModal.css";
 import closeIcon from "../../assets/close.svg";
+import { useModalClose } from "../../hooks/useModalClose";
 
-function DeleteConfirmationModal({ isOpen, onClose, onConfirm }) {
+function DeleteConfirmationModal({ isOpen, onClose, onConfirm, isLoading }) {
+  useModalClose(isOpen, onClose);
+
   return (
     <div className={`modal ${isOpen ? "modal_opened" : ""}`}>
       <div className="modal__content modal__content_type_confirm">
@@ -19,8 +22,9 @@ function DeleteConfirmationModal({ isOpen, onClose, onConfirm }) {
           type="button"
           className="modal__confirm-delete"
           onClick={onConfirm}
+          disabled={isLoading}
         >
-          Yes, delete item
+          {isLoading ? "Deleting..." : "Yes, delete item"}
         </button>
 
         <button

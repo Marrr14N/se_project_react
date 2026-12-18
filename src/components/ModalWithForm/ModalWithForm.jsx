@@ -1,5 +1,6 @@
 import "./ModalWithForm.css";
 import closeIcon from "../../assets/close.svg";
+import { useModalClose } from "../../hooks/useModalClose";
 
 const ModalWithForm = ({
   title,
@@ -12,7 +13,9 @@ const ModalWithForm = ({
   secondaryText,
   onSecondaryClick,
   isValid = true,
+  isLoading = false,
 }) => {
+  useModalClose(isOpen, onClose);
   return (
     <div className={`modal modal_type_${name} ${isOpen ? "modal_opened" : ""}`}>
       <div className={`modal__content modal__content_type_${name}`}>
@@ -26,7 +29,11 @@ const ModalWithForm = ({
           {children}
 
           <div className="modal__actions">
-            <button type="submit" className="modal__submit" disabled={!isValid}>
+            <button
+              type="submit"
+              className="modal__submit"
+              disabled={!isValid || isLoading}
+            >
               {buttonText}
             </button>
 

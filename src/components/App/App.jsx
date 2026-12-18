@@ -34,6 +34,7 @@ import * as auth from "../../utils/auth";
 
 function App() {
   const navigate = useNavigate();
+
   const [weatherData, setWeatherData] = useState({
     type: "",
     temp: {
@@ -52,6 +53,7 @@ function App() {
 
   const [currentUser, setCurrentUser] = useState({});
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleToggleSwitchChange = () => {
     setCurrentTemperatureUnit((currentUnit) =>
@@ -66,6 +68,27 @@ function App() {
 
   const closeActiveModal = () => {
     setActiveModal("");
+  };
+
+  const handleSubmit = (makeRequest, { propagateError = false } = {}) => {
+    setIsLoading(true);
+
+    return Promise.resolve()
+      .then(makeRequest)
+      .then((result) => {
+        closeActiveModal();
+        return result;
+      })
+      .catch((err) => {
+        console.error(err);
+
+        if (propagateError) {
+          return Promise.reject(err);
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleAddClick = () => {
@@ -91,68 +114,65 @@ function App() {
   const handleRegistration = (values, handleReset) => {
     const { name, avatar, email, password } = values;
 
-    auth
-      .register({
-        name,
-        avatar,
-        email,
-        password,
-      })
-      .then(() => {
-        return auth.authorize({
+    return handleSubmit(() => {
+      return auth
+        .register({
+          name,
+          avatar,
           email,
           password,
+        })
+        .then(() => {
+          return auth.authorize({
+            email,
+            password,
+          });
+        })
+        .then((res) => {
+          if (!res.token) {
+            return Promise.reject(new Error("No token received"));
+          }
+
+          localStorage.setItem("jwt", res.token);
+
+          return auth.checkToken(res.token);
+        })
+        .then((user) => {
+          setCurrentUser(user);
+          setIsLoggedIn(true);
+          handleReset();
+          navigate("/");
         });
-      })
-      .then((res) => {
-        if (!res.token) {
-          return Promise.reject(new Error("No token received"));
-        }
-
-        localStorage.setItem("jwt", res.token);
-
-        return auth.checkToken(res.token);
-      })
-      .then((user) => {
-        setCurrentUser(user);
-        setIsLoggedIn(true);
-        handleReset();
-        closeActiveModal();
-        navigate("/");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+    });
   };
 
   const handleLogin = ({ email, password }) => {
-    return auth
-      .authorize({
-        email,
-        password,
-      })
-      .then((res) => {
-        if (!res.token) {
-          return Promise.reject(new Error("No token received"));
-        }
+    return handleSubmit(
+      () => {
+        return auth
+          .authorize({
+            email,
+            password,
+          })
+          .then((res) => {
+            if (!res.token) {
+              return Promise.reject(new Error("No token received"));
+            }
 
-        localStorage.setItem("jwt", res.token);
+            localStorage.setItem("jwt", res.token);
 
-        return auth.checkToken(res.token);
-      })
-      .then((user) => {
-        setCurrentUser(user);
-        setIsLoggedIn(true);
-        closeActiveModal();
-        navigate("/");
+            return auth.checkToken(res.token);
+          })
+          .then((user) => {
+            setCurrentUser(user);
+            setIsLoggedIn(true);
+            navigate("/");
 
-        return user;
-      })
-      .catch((err) => {
-        console.error(err);
-
-        return Promise.reject(err);
-      });
+            return user;
+          });
+      },
+      { propagateError: true },
+    );
   };
 
   const handleLogout = () => {
@@ -171,28 +191,22 @@ function App() {
       weather: inputValues.weatherType,
     };
 
-    addItem(newCardData, token)
-      .then((data) => {
+    return handleSubmit(() => {
+      return addItem(newCardData, token).then((data) => {
         setClothingItems((items) => [data, ...items]);
         handleReset();
-        closeActiveModal();
-      })
-      .catch((err) => {
-        console.error(err);
       });
+    });
   };
 
   const handleUpdateProfile = ({ name, avatar }) => {
     const token = localStorage.getItem("jwt");
 
-    updateUser({ name, avatar }, token)
-      .then((updatedUser) => {
+    return handleSubmit(() => {
+      return updateUser({ name, avatar }, token).then((updatedUser) => {
         setCurrentUser(updatedUser);
-        closeActiveModal();
-      })
-      .catch((err) => {
-        console.error(err);
       });
+    });
   };
 
   const handleDeleteItem = () => {
@@ -202,17 +216,13 @@ function App() {
   const handleConfirmDelete = () => {
     const token = localStorage.getItem("jwt");
 
-    removeItem(selectedCard._id, token)
-      .then(() => {
+    return handleSubmit(() => {
+      return removeItem(selectedCard._id, token).then(() => {
         setClothingItems((items) =>
           items.filter((item) => item._id !== selectedCard._id),
         );
-
-        closeActiveModal();
-      })
-      .catch((err) => {
-        console.error(err);
       });
+    });
   };
 
   const handleCardLike = ({ id, isLiked }) => {
@@ -285,10 +295,7 @@ function App() {
               handleMenuClick={handleMenuClick}
               handleRegisterClick={handleRegisterClick}
               handleLoginClick={handleLoginClick}
-              handleLogout={handleLogout}
               weatherData={weatherData}
-              currentUser={currentUser}
-              isLoggedIn={isLoggedIn}
             />
 
             <Routes>
@@ -329,6 +336,7 @@ function App() {
               isOpen={activeModal === "add-garment"}
               onCloseModal={closeActiveModal}
               onAddItem={onAddItem}
+              isLoading={isLoading}
             />
           )}
 
@@ -346,6 +354,7 @@ function App() {
               isOpen={activeModal === "delete-confirmation"}
               onClose={closeActiveModal}
               onConfirm={handleConfirmDelete}
+              isLoading={isLoading}
             />
           )}
 
@@ -353,6 +362,9 @@ function App() {
             <MobileMenu
               onClose={closeActiveModal}
               handleAddClick={handleAddClick}
+              handleEditProfileClick={handleEditProfileClick}
+              handleLoginClick={handleLoginClick}
+              handleRegisterClick={handleRegisterClick}
             />
           )}
 
@@ -362,6 +374,7 @@ function App() {
               onClose={closeActiveModal}
               onRegister={handleRegistration}
               onLoginClick={handleLoginClick}
+              isLoading={isLoading}
             />
           )}
 
@@ -371,6 +384,7 @@ function App() {
               onClose={closeActiveModal}
               onLogin={handleLogin}
               onRegisterClick={handleRegisterClick}
+              isLoading={isLoading}
             />
           )}
 
@@ -379,6 +393,7 @@ function App() {
               isOpen={activeModal === "edit-profile"}
               onClose={closeActiveModal}
               onUpdateProfile={handleUpdateProfile}
+              isLoading={isLoading}
             />
           )}
         </div>

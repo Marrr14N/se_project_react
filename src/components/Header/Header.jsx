@@ -11,7 +11,6 @@ function Header({
   handleMenuClick,
   handleLoginClick,
   handleRegisterClick,
-  handleLogout,
   weatherData,
 }) {
   const currentUser = useContext(CurrentUserContext);
@@ -64,14 +63,6 @@ function Header({
               )}
             </div>
           </NavLink>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="header__add-clothes-btn"
-          >
-            Sign Out
-          </button>
         </>
       ) : (
         <div className="header__auth">

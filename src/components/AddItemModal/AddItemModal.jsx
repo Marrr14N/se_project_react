@@ -2,9 +2,10 @@ import { useForm } from "../../hooks/useForm";
 
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
+const AddItemModal = ({ isOpen, onAddItem, onCloseModal, isLoading }) => {
   const defaultValues = { name: "", imageUrl: "", weatherType: "" };
   const { values, handleChange, handleReset } = useForm(defaultValues);
+
   function handleSubmit(evt) {
     evt.preventDefault();
     onAddItem(values, handleReset);
@@ -14,10 +15,11 @@ const AddItemModal = ({ isOpen, onAddItem, onCloseModal }) => {
     <ModalWithForm
       title="New garment"
       name="add-garment"
-      buttonText="Add garment"
+      buttonText={isLoading ? "Adding..." : "Add garment"}
       isOpen={isOpen}
       onClose={onCloseModal}
       onSubmit={handleSubmit}
+      isLoading={isLoading}
     >
       <label htmlFor="name" className="modal__label">
         Name

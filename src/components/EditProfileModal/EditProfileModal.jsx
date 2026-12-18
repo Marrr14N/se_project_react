@@ -3,7 +3,7 @@ import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
 import { useForm } from "../../hooks/useForm";
 
-function EditProfileModal({ isOpen, onClose, onUpdateProfile }) {
+function EditProfileModal({ isOpen, onClose, onUpdateProfile, isLoading }) {
   const currentUser = useContext(CurrentUserContext);
 
   const { values, handleChange, setValues } = useForm({
@@ -32,11 +32,12 @@ function EditProfileModal({ isOpen, onClose, onUpdateProfile }) {
     <ModalWithForm
       title="Change profile data"
       name="edit-profile"
-      buttonText="Save changes"
+      buttonText={isLoading ? "Saving..." : "Save changes"}
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={handleSubmit}
       isValid={isValid}
+      isLoading={isLoading}
     >
       <label className="modal__label">
         Name
